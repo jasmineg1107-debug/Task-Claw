@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Claw Arcade</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="arcade-shell">
+    <section class="machine-area" aria-label="Task claw machine">
+      <header class="top-marquee">
+        <div>
+          <p class="eyebrow">Task Claw</p>
+          <h1>Grab the next thing.</h1>
+        </div>
+        <div class="score-strip" aria-label="Rewards">
+          <span><strong id="ticketCount">0</strong> tickets</span>
+          <span><strong id="streakCount">0</strong> streak</span>
+          <a class="ticket-link" href="prizes.html">Prize Counter</a>
+        </div>
+      </header>
+
+      <div class="machine">
+        <div class="sign-row" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="glass">
+          <div class="rail"></div>
+          <div class="claw" id="claw" aria-hidden="true">
+            <div class="cable"></div>
+            <div class="hook">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="prize-bin" id="prizeBin" aria-live="polite"></div>
+          <div class="drop-slot" aria-hidden="true"></div>
+        </div>
+        <div class="controls">
+          <button class="icon-button secondary" id="shuffleButton" type="button" aria-label="Shuffle capsules" title="Shuffle capsules">&#8635;</button>
+          <button class="coin-button" id="grabButton" type="button">
+            <span class="coin-face">$</span>
+            <span>Grab</span>
+          </button>
+          <button class="icon-button secondary" id="soundButton" type="button" aria-label="Toggle sound" title="Toggle sound">SND</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="control-panel" aria-label="Task controls">
+      <section class="focus-card" id="focusCard">
+        <div class="focus-top">
+          <p class="eyebrow">Prize Window</p>
+          <span class="meta-pill" id="focusMeta">Empty</span>
+        </div>
+        <h2 id="focusTitle">Add a few tasks, then play.</h2>
+        <p id="focusNote">The machine will choose one capsule at a time so you can stop negotiating with the list.</p>
+        <div class="focus-actions">
+          <button class="primary" id="completeButton" type="button" disabled>Complete</button>
+          <button class="secondary" id="returnButton" type="button" disabled>Return</button>
+        </div>
+      </section>
+
+      <form class="task-form" id="taskForm">
+        <label>
+          <span>Task</span>
+          <input id="taskInput" name="task" autocomplete="off" maxlength="80" placeholder="Clear inbox for 15 minutes" required>
+        </label>
+        <div class="form-grid">
+          <label>
+            <span>Energy</span>
+            <select id="energyInput" name="energy">
+              <option value="quick">Quick</option>
+              <option value="focus">Focus</option>
+              <option value="deep">Deep</option>
+            </select>
+          </label>
+          <label>
+            <span>Value</span>
+            <select id="valueInput" name="value">
+              <option value="normal">Normal</option>
+              <option value="important">Important</option>
+              <option value="urgent">Urgent</option>
+            </select>
+          </label>
+        </div>
+        <button class="primary wide" type="submit">Add Capsule</button>
+      </form>
+
+      <section class="task-list-wrap" aria-label="Capsule queue">
+        <div class="section-head">
+          <p class="eyebrow">Loaded Capsules</p>
+          <button class="text-button" id="clearDoneButton" type="button">Clear done</button>
+        </div>
+        <ul class="task-list" id="taskList"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="game.js"></script>
+</body>
+</html>

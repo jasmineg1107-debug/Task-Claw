@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Claw Prize Counter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="prize-shell">
+    <header class="top-marquee prize-marquee">
+      <div>
+        <p class="eyebrow">Prize Counter</p>
+        <h1>Trade tickets for loot.</h1>
+      </div>
+      <div class="score-strip" aria-label="Prize balance">
+        <span><strong id="ticketCount">0</strong> tickets</span>
+        <a class="ticket-link" href="index.html">Back to Claw</a>
+      </div>
+    </header>
+
+    <section class="prize-grid" id="prizeGrid" aria-label="Fake prize catalog"></section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="prizes.js"></script>
+</body>
+</html>
